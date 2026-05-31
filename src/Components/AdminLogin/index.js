@@ -21,7 +21,7 @@ function AdminLogin() {
         try {
 
             const res = await fetch(
-                "http://localhost:5000/admin/login",
+                "https://friends-cafe-backend.onrender.com/admin/login",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

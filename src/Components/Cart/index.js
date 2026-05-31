@@ -126,7 +126,7 @@ function CartPage() {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/orders",
+                "https://friends-cafe-backend-1.onrender.com/orders",
                 {
                     method: "POST",
 

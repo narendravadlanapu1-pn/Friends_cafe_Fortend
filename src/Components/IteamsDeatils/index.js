@@ -19,7 +19,7 @@ function ItemsDetails() {
 
             try {
 
-                const response = await fetch(`http://localhost:5000/fooditems/${id}`);
+                const response = await fetch(`https://friends-cafe-backend-1.onrender.com/fooditems/${id}`);
                 const data = await response.json();
 
                 if (!response.ok) {

@@ -17,7 +17,7 @@ function Checkout() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert("Order Placed Successfully 🎉");
+    alert("Order Placed Successfully ");
 
     localStorage.removeItem("cart"); // clear cart
   };

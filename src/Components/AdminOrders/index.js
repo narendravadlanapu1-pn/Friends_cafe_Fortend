@@ -8,7 +8,7 @@ function AdminOrders() {
 
     // ── Fetch Orders ──
     useEffect(() => {
-        fetch("http://localhost:5000/orders")
+        fetch("https://friends-cafe-backend-1.onrender.com/orders")
             .then((res) => res.json())
             .then((data) => {
                 setOrders(data);
@@ -25,7 +25,8 @@ function AdminOrders() {
 
         if (!window.confirm("Delete this order?")) return;
 
-        await fetch(`http://localhost:5000/orders/${id}`, {
+        await fetch(`https://friends-cafe-backend.onrender.com
+/orders/${id}`, {
             method: "DELETE",
         });
 

@@ -13,7 +13,7 @@ function MenuPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("http://localhost:5000/fooditems");
+        const response = await fetch("https://friends-cafe-backend-1.onrender.com/fooditems");
         if (!response.ok) throw new Error("Server error");
         const result = await response.json();
         setData(result);

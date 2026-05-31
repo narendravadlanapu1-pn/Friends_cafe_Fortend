@@ -19,7 +19,7 @@ function Chatbot() {
 
     // ── Fetch Menu from DB ──
     useEffect(() => {
-        fetch("http://localhost:5000/fooditems")
+        fetch("https://friends-cafe-backend-1.onrender.com/fooditems")
             .then((res) => res.json())
             .then((data) => setMenu(data))
             .catch((err) => console.log("Menu error:", err));
@@ -37,7 +37,7 @@ function Chatbot() {
 
         try {
 
-            const res = await fetch("http://localhost:5000/vapi/call", {
+            const res = await fetch("https://friends-cafe-backend-1.onrender.com/vapi/call", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ customerPhone: phone }),
@@ -128,9 +128,7 @@ function Chatbot() {
 
                 setWaitingPhone(false);
 
-                const orders = await fetch(
-                    `http://localhost:5000/orders/phone/${phone}`
-                )
+                const orders = await fetch(`https://friends-cafe-backend.onrender.com/orders/phone/${phone}`)
                     .then((res) => res.json())
                     .catch(() => []);
 
