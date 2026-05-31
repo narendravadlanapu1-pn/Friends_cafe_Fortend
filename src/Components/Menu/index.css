@@ -1,0 +1,256 @@
+/* ============================================================
+   MenuPage.css — Friends Cafe
+   ============================================================ */
+
+/* ── Loading / Error state ── */
+.menu-state {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: 'Jost', sans-serif;
+  color: var(--text-mid);
+  background: var(--parchment);
+}
+
+.menu-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(200,121,65,0.2);
+  border-top-color: var(--caramel);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.menu-state__icon { font-size: 2.5rem; }
+
+.menu-state p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.menu-state__sub {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+/* ── Page wrapper ── */
+.menu-page {
+  min-height: calc(100vh - 70px);
+  background: var(--parchment);
+  padding-bottom: 80px;
+}
+
+/* ── Header band ── */
+.menu-page__header {
+  background: var(--dark-roast);
+  padding: 64px 0 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle diagonal texture */
+.menu-page__header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(200,121,65,0.04) 0px,
+    rgba(200,121,65,0.04) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.menu-page__header-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.menu-page__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -0.8px;
+  margin: 8px 0 12px;
+}
+
+.menu-page__sub {
+  font-size: 1rem;
+  color: rgba(253,246,236,0.65);
+  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+/* ── Search bar ── */
+.menu-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.menu-search__icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.menu-search {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  color: var(--espresso);
+  background: var(--cream);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.menu-search::placeholder { color: var(--text-light); }
+.menu-search:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(200,121,65,0.15);
+}
+
+/* ── Grid container ── */
+.menu-grid-wrap {
+  margin-top: -28px; /* overlap header */
+}
+
+/* ── Grid ── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* ── Card ── */
+.menu-card {
+  background: var(--white);
+  border: 1px solid rgba(200,121,65,0.13);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: fadeUp 0.45s ease both;
+}
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ── Card image ── */
+.menu-card__img-wrap {
+  overflow: hidden;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.menu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.menu-card:hover .menu-card__img { transform: scale(1.06); }
+
+/* ── Card body ── */
+.menu-card__body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.menu-card__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--espresso);
+  letter-spacing: -0.2px;
+}
+
+.menu-card__desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.menu-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.menu-card__price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--caramel);
+  font-family: 'Jost', sans-serif;
+}
+
+.menu-card__btn {
+  padding: 9px 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--cream);
+  background: var(--espresso);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.menu-card__btn:hover {
+  background: var(--medium-roast);
+  transform: translateY(-1px);
+}
+
+/* ── Empty state ── */
+.menu-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-light);
+}
+.menu-empty span { font-size: 2.5rem; }
+.menu-empty p    { font-size: 1rem; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-page__header { padding: 48px 0 60px; }
+}
+
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-card__img-wrap { height: 200px; }
+}

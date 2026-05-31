@@ -1,0 +1,200 @@
+/* ============================================================
+   Navbar.css — Friends Cafe
+   ============================================================ */
+
+.cafe-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(253, 246, 236, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(200, 121, 65, 0.15);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.cafe-nav--scrolled {
+  background: rgba(253, 246, 236, 0.97);
+  box-shadow: 0 2px 24px rgba(26, 14, 7, 0.1);
+}
+
+/* ── Inner row ── */
+.cafe-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 24px;
+}
+
+/* ── Brand ── */
+.cafe-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cafe-nav__logo {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cafe-nav__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--espresso);
+  letter-spacing: -0.3px;
+  transition: opacity 0.2s;
+}
+.cafe-nav__brand:hover .cafe-nav__name { opacity: 0.75; }
+
+/* ── Desktop nav links ── */
+.cafe-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cafe-nav__link {
+  display: block;
+  padding: 7px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--text-mid);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.cafe-nav__link:hover,
+.cafe-nav__link.active {
+  background: rgba(200, 121, 65, 0.12);
+  color: var(--medium-roast);
+}
+
+/* Login CTA */
+.cafe-nav__link--cta {
+  background: var(--espresso);
+  color: var(--cream) !important;
+  padding: 8px 22px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+.cafe-nav__link--cta:hover {
+  background: var(--medium-roast) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(26,14,7,0.22);
+}
+
+/* ── Hamburger button ── */
+.cafe-nav__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.cafe-nav__burger:hover {
+  background: rgba(200, 121, 65, 0.1);
+}
+
+.cafe-nav__burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--medium-roast);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+  transform-origin: center;
+}
+
+/* Animate to × */
+.cafe-nav__burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.cafe-nav__burger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.cafe-nav__burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile Drawer ── */
+.cafe-nav__drawer {
+  overflow: hidden;
+  max-height: 0;
+  background: var(--cream);
+  border-top: 1px solid transparent;
+  transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              padding 0.3s ease;
+}
+.cafe-nav__drawer.is-open {
+  max-height: 340px;
+  border-top-color: rgba(200, 121, 65, 0.15);
+  padding-bottom: 16px;
+}
+
+.cafe-nav__drawer-links {
+  list-style: none;
+  padding: 12px 20px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cafe-nav__drawer-link {
+  display: block;
+  padding: 12px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.cafe-nav__drawer-link:hover,
+.cafe-nav__drawer-link.active {
+  background: rgba(200, 121, 65, 0.1);
+  color: var(--medium-roast);
+}
+
+.cafe-nav__drawer-link--cta {
+  background: var(--espresso);
+  color: var(--cream) !important;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 500;
+}
+.cafe-nav__drawer-link--cta:hover {
+  background: var(--medium-roast) !important;
+}
+
+/* ── Responsive: show hamburger ── */
+@media (max-width: 768px) {
+  .cafe-nav__links  { display: none; }
+  .cafe-nav__burger { display: flex; }
+}
+
+.cafe-nav__username {
+  font-weight: 600;
+  color: #8b4513;
+  padding: 8px 12px;
+}
+
+@media (max-width: 768px) {
+  .cafe-nav__username {
+    display: none;
+  }
+}

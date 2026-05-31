@@ -1,0 +1,218 @@
+/* ============================================================
+   Auth.css — Login & Registration · Friends Cafe
+   ============================================================ */
+
+/* ── Page ── */
+.auth-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 15% 60%, rgba(200,121,65,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(92,51,23,0.09) 0%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative blobs */
+.auth-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.auth-blob--1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(200,121,65,0.10) 0%, transparent 70%);
+  top: -160px;
+  right: -160px;
+}
+.auth-blob--2 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(92,51,23,0.08) 0%, transparent 70%);
+  bottom: -100px;
+  left: -80px;
+}
+
+/* ── Card ── */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  border: 1px solid rgba(200,121,65,0.18);
+  border-radius: var(--radius-lg);
+  padding: 48px 44px 44px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Top block ── */
+.auth-card__top {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-card__icon {
+  display: block;
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.auth-card__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--espresso);
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.auth-card__tagline {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* ── Error ── */
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid rgba(192,57,43,0.2);
+  color: var(--error);
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ── Form ── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Field ── */
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-label__hint {
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-light);
+}
+
+/* ── Input ── */
+.auth-input {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.92rem;
+  color: var(--espresso);
+  background: var(--parchment);
+  border: 1.5px solid rgba(200,121,65,0.2);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.auth-input::placeholder { color: #bfaa95; }
+.auth-input:hover { border-color: rgba(200,121,65,0.4); }
+.auth-input:focus {
+  border-color: var(--caramel);
+  background: var(--white);
+  box-shadow: 0 0 0 3.5px rgba(200,121,65,0.13);
+}
+
+/* ── Submit ── */
+.auth-submit {
+  margin-top: 8px;
+  width: 100%;
+  padding: 15px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--espresso);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 16px rgba(26,14,7,0.22);
+}
+.auth-submit:hover:not(:disabled) {
+  background: var(--medium-roast);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(26,14,7,0.28);
+}
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Spinner inside button */
+.auth-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(253,246,236,0.35);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Switch link ── */
+.auth-card__switch {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+.auth-card__switch a {
+  color: var(--caramel);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.auth-card__switch a:hover { color: var(--medium-roast); text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 36px 24px 32px;
+  }
+  .auth-card__heading { font-size: 1.7rem; }
+}

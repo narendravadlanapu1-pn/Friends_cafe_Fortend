@@ -1,0 +1,299 @@
+/* ── Wrapper ── */
+.ao-wrapper {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Top ── */
+.ao-top {
+    margin-bottom: 1.5rem;
+}
+
+.ao-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #1a1a2e;
+}
+
+.ao-sub {
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ── Stats ── */
+.ao-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ao-stat {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.ao-stat__label {
+    font-size: 0.82rem;
+    color: #888;
+    margin: 0 0 4px;
+}
+
+.ao-stat__value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1a1a2e;
+}
+
+/* ── Controls ── */
+.ao-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.ao-search {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    width: 260px;
+}
+
+.ao-search:focus {
+    border-color: #1a1a2e;
+}
+
+.ao-filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.ao-filter-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: #555;
+}
+
+.ao-filter-btn.active {
+    background: #1a1a2e;
+    color: #fff;
+    border-color: #1a1a2e;
+}
+
+/* ── Table ── */
+.ao-table-wrap {
+    background: #fff;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.ao-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.ao-table th {
+    background: #f8f8f8;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+
+.ao-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    vertical-align: middle;
+}
+
+.ao-row {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.ao-row:hover td {
+    background: #f5f5f5;
+}
+
+.ao-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Badge ── */
+.ao-badge {
+    display: inline-block;
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    margin: 2px;
+    color: #444;
+}
+
+/* ── Price ── */
+.ao-price {
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+/* ── Status ── */
+.ao-status {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.ao-status--pending   { background: #fff3cd; color: #856404; }
+.ao-status--preparing { background: #cce5ff; color: #004085; }
+.ao-status--ready     { background: #d4edda; color: #155724; }
+.ao-status--delivered { background: #e2e3e5; color: #383d41; }
+
+/* ── Select ── */
+.ao-select {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    outline: none;
+    margin-right: 6px;
+}
+
+/* ── Delete Button ── */
+.ao-delete-btn {
+    background: #fde8e8;
+    color: #c00;
+    border: none;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* ── Empty + Loading ── */
+.ao-empty,
+.ao-loading {
+    text-align: center;
+    padding: 3rem;
+    color: #888;
+}
+
+/* ── Overlay ── */
+.ao-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Popup ── */
+.ao-popup {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.ao-popup__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.ao-popup__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1a1a2e;
+}
+
+.ao-popup__close {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #888;
+}
+
+.ao-popup__section {
+    border-top: 1px solid #f0f0f0;
+    padding: 1rem 0;
+}
+
+.ao-popup__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.6rem;
+}
+
+.ao-popup__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.ao-popup__total {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1a1a2e;
+}
+
+.ao-popup__delete {
+    width: 100%;
+    margin-top: 1rem;
+    background: #fde8e8;
+    color: #c00;
+    border: none;
+    padding: 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .ao-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ao-wrapper {
+        padding: 1rem;
+    }
+}
